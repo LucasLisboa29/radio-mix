@@ -1,0 +1,49 @@
+.vitrola-wrap {
+  cursor: pointer;
+}
+
+.vitrola-svg {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+}
+
+/* o disco gira no próprio centro; parado por padrão, roda só quando "tocando" */
+.disco-vitrola {
+  transform-box: view-box;
+  transform-origin: 112px 108px;
+  animation: girar 4s linear infinite;
+  animation-play-state: paused;
+}
+
+.disco-vitrola.girando {
+  animation-play-state: running;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* o braço gira em torno do pivô: recolhido (0°) quando vazio, pousado quando tocando */
+.braco-vitrola {
+  transform-box: view-box;
+  transform-origin: 196px 34px;
+  transition: transform 0.6s ease;
+}
+
+.braco-vitrola.pousado {
+  transform: rotate(46deg);
+}
+
+/* pulsinho quando um disco chega na vitrola */
+@keyframes pulso {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.vitrola-wrap.pulsando {
+  animation: pulso 0.45s ease;
+}

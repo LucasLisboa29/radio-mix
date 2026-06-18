@@ -1,0 +1,159 @@
+:root {
+  --fundo: #241910;
+  --fundo-vitrola: #1d130a;
+  --disco-preto: #150d05;
+  --sulco: #160e06;
+  --creme: #f0e2c4;
+  --creme-suave: #c2a877;
+  --creme-fraco: #8a7350;
+  --ambar: #d99a2b;
+  --borda: #4a3420;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fundo);
+  color: var(--creme);
+  font-family: sans-serif;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 14px 48px;
+}
+
+/* ---- cabeçalho ---- */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--creme);
+}
+
+.saudacao {
+  font-size: 12px;
+  color: var(--creme-suave);
+}
+
+/* ---- filtros de mood ---- */
+.filtros-mood {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 0;
+}
+
+.chip-mood {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--creme-suave);
+  background: transparent;
+  border: 1px solid var(--borda);
+  padding: 6px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip-mood.ativo {
+  background: var(--ambar);
+  color: var(--fundo);
+  border-color: var(--ambar);
+}
+
+/* ---- vitrola ---- */
+.vitrola {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 4px;
+}
+
+.info-vitrola {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--creme-suave);
+}
+
+.info-vitrola b {
+  color: var(--creme);
+  font-weight: 500;
+}
+
+/* ---- prateleiras ---- */
+.prateleira {
+  margin-top: 18px;
+}
+
+.titulo-prateleira {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--creme-suave);
+}
+
+.fileira {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-top: 48px;
+  padding-bottom: 6px;
+}
+
+.fileira-vazia {
+  padding-top: 0;
+  font-size: 12px;
+  color: var(--creme-fraco);
+}
+
+/* scrollbar harmônica com o tema (prateleiras e linha de moods) */
+.fileira::-webkit-scrollbar,
+.filtros-mood::-webkit-scrollbar {
+  height: 8px;
+}
+
+.fileira::-webkit-scrollbar-track,
+.filtros-mood::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fileira::-webkit-scrollbar-thumb,
+.filtros-mood::-webkit-scrollbar-thumb {
+  background: var(--borda);
+  border-radius: 4px;
+}
+
+.fileira::-webkit-scrollbar-thumb:hover,
+.filtros-mood::-webkit-scrollbar-thumb:hover {
+  background: var(--creme-fraco);
+}
+
+.fileira,
+.filtros-mood {
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda) transparent;
+}
+
+/* ---- entrar ---- */
+.botao-entrar {
+  display: block;
+  margin: 40px auto;
+  background: var(--ambar);
+  color: var(--fundo);
+  border: none;
+  border-radius: 24px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}

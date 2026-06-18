@@ -1,0 +1,200 @@
+/* fundo escurecido que cobre a tela; clicar nele fecha a gaveta.
+   A rolagem fica AQUI (não na gaveta): assim um conteúdo alto rola sem cortar
+   o topo, e a gaveta só se centraliza com margin auto quando cabe. */
+.gaveta-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* reserva o espaço da barra sempre, pra largura (e capas) não mudar com a contagem */
+  scrollbar-gutter: stable;
+  padding: 16px;
+  animation: surgir 0.2s ease;
+}
+
+/* a gaveta em si: centralizada quando cabe, empurra a rolagem do fundo quando não */
+.gaveta {
+  margin: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 440px;
+  background: var(--fundo-vitrola);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  padding: 16px 16px 22px;
+  animation: surgir-modal 0.2s ease;
+}
+
+/* barra de rolagem no tom do app, igual às prateleiras */
+.gaveta-backdrop::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gaveta-backdrop::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gaveta-backdrop::-webkit-scrollbar-thumb {
+  background: var(--borda);
+  border-radius: 4px;
+}
+
+.gaveta-backdrop::-webkit-scrollbar-thumb:hover {
+  background: var(--creme-fraco);
+}
+
+.gaveta-backdrop {
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda) transparent;
+}
+
+.gaveta-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.gaveta-cabecalho h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--creme);
+}
+
+.gaveta-contagem {
+  font-size: 11px;
+  color: var(--creme-fraco);
+}
+
+.gaveta-vazia {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: var(--creme-suave);
+}
+
+/* duas colunas fixas: capas grandes e quadradas.
+   minmax(0, 1fr) (em vez de 1fr) deixa a coluna encolher: sem isso, nomes longos
+   com nowrap forçam a largura mínima e a grade vaza pra fora da gaveta. */
+.gaveta-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 18px;
+}
+
+.disco-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* a capa (quadrada) ocupa a célula menos o espaço reservado pro vinil à direita */
+.card-capa {
+  position: relative;
+  width: calc(100% - 36px);
+  aspect-ratio: 1 / 1;
+}
+
+/* o vinil é do tamanho da capa e espia ~36px atrás dela, à direita */
+.vinil-espiando {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: -36px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image:
+    repeating-radial-gradient(circle, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 6px, rgba(0, 0, 0, 0.1) 7px, rgba(0, 0, 0, 0) 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinil-selo {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+}
+
+.disco-card .capa {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.disco-card .capa-vazia {
+  background: var(--borda);
+}
+
+/* botão × pra tirar o disco da rádio */
+.tirar {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: rgba(20, 13, 5, 0.82);
+  color: var(--creme-suave);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-nome {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--creme-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* tile "+" no fim da grade: fecha a gaveta pra escolher nas prateleiras */
+.add-card {
+  width: calc(100% - 36px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1.5px dashed var(--borda);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.add-mais {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--creme-fraco);
+}
+
+.add-texto {
+  font-size: 11px;
+  color: var(--creme-fraco);
+}
+
+@keyframes surgir {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes surgir-modal {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}

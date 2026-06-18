@@ -1,0 +1,90 @@
+.disco-capa {
+  flex: 0 0 92px;
+  width: 92px;
+  position: relative;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.capa {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.capa.redonda {
+  border-radius: 50%;
+}
+
+.capa-vazia {
+  background: var(--borda);
+}
+
+/* o disco fica atrás da capa (z-index 1) e sobe pra "sair do envelope" */
+.disco-vinil {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, 0) 5px, rgba(255, 255, 255, 0.06) 6px, rgba(255, 255, 255, 0) 7px),
+    var(--disco-preto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+
+.disco-vinil .rotulo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--disco-preto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disco-vinil .furo {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fundo);
+}
+
+.disco-vinil.aberto {
+  transform: translateY(-46%);
+}
+
+.disco-vinil.voando {
+  animation: voar-pra-vitrola 0.6s ease-in forwards;
+}
+
+@keyframes voar-pra-vitrola {
+  from {
+    transform: translateY(-46%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-260px) scale(0.15);
+    opacity: 0;
+  }
+}
+
+.nome-disco {
+  display: block;
+  width: 92px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--creme-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
